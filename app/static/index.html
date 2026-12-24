@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaani</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Temporary status page. Step 10 replaces it with the real app. -->
+  <main class="status-page">
+    <h1>Vaani</h1>
+    <p class="subtitle">Under construction</p>
+    <p id="health" class="health checking">Checking server…</p>
+    <p><a href="/docs">API docs</a></p>
+  </main>
+  <script type="module">
+    const el = document.getElementById("health");
+    try {
+      const res = await fetch("/api/health");
+      const body = await res.json();
+      if (!res.ok || body.status !== "ok") throw new Error();
+      el.textContent = "Server is running";
+      el.className = "health ok";
+    } catch {
+      el.textContent = "Server not reachable";
+      el.className = "health down";
+    }
+  </script>
+</body>
+</html>
