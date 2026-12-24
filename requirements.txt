@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+websockets
+pydantic-settings
+sqlalchemy[asyncio]
+aiosqlite
+sarvamai==0.1.52
